@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML Sandbox &amp; Code Checker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="top-bar">
+      <div>
+        <h1 id="challenge-title">HTML Practical Sandbox</h1>
+        <p id="challenge-prompt" class="subtitle">
+          Build your HTML in the sandbox below, watch the live preview above, and click <strong>Check My Code</strong> to test your markup.
+        </p>
+      </div>
+      <div class="badge" id="score-badge">0 / 0 checks passed</div>
+    </header>
+
+    <!-- 1. PREVIEW ON TOP -->
+    <section class="panel preview-panel" aria-label="Live Preview">
+      <div class="panel-header">
+        <span class="panel-title">Live Preview</span>
+        <span class="panel-meta">Sandboxed browser output</span>
+      </div>
+      <iframe
+        id="preview-frame"
+        class="preview-frame"
+        title="HTML Live Preview"
+        sandbox="allow-scripts"
+      ></iframe>
+    </section>
+
+    <!-- 2. SANDBOX BELOW WITH CHECK MY CODE -->
+    <section class="panel sandbox-panel" aria-label="HTML Sandbox">
+      <div class="panel-header">
+        <span class="panel-title">HTML Sandbox</span>
+        <div class="button-group">
+          <button type="button" id="reset-btn" class="btn btn-secondary">Reset Starter</button>
+          <button type="button" id="check-btn" class="btn btn-primary">Check My Code</button>
+        </div>
+      </div>
+
+      <textarea
+        id="code-editor"
+        class="code-editor"
+        spellcheck="false"
+        aria-label="HTML Code Editor"
+      ></textarea>
+
+      <div id="feedback-box" class="feedback-box" aria-live="polite">
+        <div class="feedback-header">
+          <strong>Code Check Results</strong>
+          <span id="feedback-summary" class="muted">Click "Check My Code" to run checks.</span>
+        </div>
+        <ul id="feedback-list" class="feedback-list"></ul>
+      </div>
+    </section>
+
+    <!-- 3. QUICK HOW-TO GUIDE -->
+    <section class="panel guide-panel" aria-label="Quick How-To Guide">
+      <div class="panel-header">
+        <span class="panel-title">Quick How-To Guide</span>
+      </div>
+      <ol class="guide-steps">
+        <li><strong>Read the target elements:</strong> Check what tags, attributes, or content the task asks for (for example, an <code>&lt;h1&gt;</code> heading, a bulleted or numbered list, a link with <code>href</code>, an image with <code>alt</code>, or a table).</li>
+        <li><strong>Write or edit your HTML:</strong> Type your markup in the <strong>HTML Sandbox</strong> box. The <strong>Live Preview</strong> above updates automatically as you type.</li>
+        <li><strong>Click "Check My Code":</strong> Review each check item. If a check fails, read the hint, fix your tags or attributes, and run the check again.</li>
+        <li><strong>Submit your work:</strong> Once all required checks pass, copy your HTML code (or take a screenshot if instructed) and submit it in Wingu.</li>
+      </ol>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
