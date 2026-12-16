@@ -8,7 +8,6 @@ const DEFAULT_STARTER_HTML = `<h2>My Study Checklist</h2>
 <a href="https://example.com">Open reference page</a>
 `;
 
-// Default rules used when no ?rules=... query parameter is supplied
 const DEFAULT_RULES = [
   {
     type: "selector",
@@ -32,20 +31,17 @@ const DEFAULT_RULES = [
   }
 ];
 
-const titleEl = document.getElementById("challenge-title");
-const promptEl = document.getElementById("challenge-prompt");
 const previewFrame = document.getElementById("preview-frame");
 const codeEditor = document.getElementById("code-editor");
+const lineNumbers = document.getElementById("line-numbers");
 const resetBtn = document.getElementById("reset-btn");
 const checkBtn = document.getElementById("check-btn");
+const feedbackBox = document.getElementById("feedback-box");
 const feedbackList = document.getElementById("feedback-list");
 const feedbackSummary = document.getElementById("feedback-summary");
-const scoreBadge = document.getElementById("score-badge");
 
 function parseQueryConfig() {
   const params = new URLSearchParams(window.location.search);
-  const title = params.get("title");
-  const prompt = params.get("prompt");
   const starter = params.get("starter");
   const rulesParam = params.get("rules");
 
@@ -62,16 +58,21 @@ function parseQueryConfig() {
   }
 
   return {
-    title: title || "HTML Practical Sandbox",
-    prompt:
-      prompt ||
-      "Build your HTML in the sandbox below, watch the live preview above, and click Check My Code to test your markup.",
     starter: starter !== null ? starter : DEFAULT_STARTER_HTML,
     rules
   };
 }
 
 const config = parseQueryConfig();
+
+function updateLineNumbers() {
+  const lineCount = codeEditor.value.split("\n").length;
+  const numbers = [];
+  for (let i = 1; i <= lineCount; i++) {
+    numbers.push(i);
+  }
+  lineNumbers.innerHTML = numbers.join("<br>");
+}
 
 function updatePreview(htmlCode) {
   previewFrame.srcdoc = htmlCode;
@@ -146,11 +147,11 @@ function runCodeCheck() {
   const passedCount = results.filter((r) => r.passed).length;
   const totalCount = results.length;
 
-  scoreBadge.textContent = `${passedCount} / ${totalCount} checks passed`;
+  feedbackBox.classList.remove("hidden");
   feedbackSummary.textContent =
     passedCount === totalCount
-      ? "All checks passed. Ready to submit."
-      : `${totalCount - passedCount} check(s) need attention.`;
+      ? `All ${totalCount} checks passed.`
+      : `${passedCount} of ${totalCount} checks passed.`;
 
   feedbackList.innerHTML = "";
   results.forEach((res) => {
@@ -165,24 +166,42 @@ function runCodeCheck() {
 }
 
 function init() {
-  titleEl.textContent = config.title;
-  promptEl.textContent = config.prompt;
   codeEditor.value = config.starter;
+  updateLineNumbers();
   updatePreview(config.starter);
-  scoreBadge.textContent = `0 / ${config.rules.length} checks passed`;
 
   codeEditor.addEventListener("input", () => {
+    updateLineNumbers();
     updatePreview(codeEditor.value);
+  });
+
+  codeEditor.addEventListener("scroll", () => {
+    lineNumbers.scrollTop = codeEditor.scrollTop;
+  });
+
+  // Allow Tab key to insert 2 spaces inside the sandbox
+  codeEditor.addEventListener("keydown", (e) => {
+    if (e.key === "Tab") {
+      e.preventDefault();
+      const start = codeEditor.selectionStart;
+      const end = codeEditor.selectionEnd;
+      codeEditor.value =
+        codeEditor.value.substring(0, start) + "  " + codeEditor.value.substring(end);
+      codeEditor.selectionStart = codeEditor.selectionEnd = start + 2;
+      updateLineNumbers();
+      updatePreview(codeEditor.value);
+    }
   });
 
   checkBtn.addEventListener("click", runCodeCheck);
 
   resetBtn.addEventListener("click", () => {
     codeEditor.value = config.starter;
+    updateLineNumbers();
     updatePreview(config.starter);
     feedbackList.innerHTML = "";
-    feedbackSummary.textContent = 'Click "Check My Code" to run checks.';
-    scoreBadge.textContent = `0 / ${config.rules.length} checks passed`;
+    feedbackSummary.textContent = "";
+    feedbackBox.classList.add("hidden");
   });
 }
 
