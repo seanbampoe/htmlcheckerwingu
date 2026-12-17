@@ -1,33 +1,17 @@
-const DEFAULT_STARTER_HTML = `<h2>My Study Checklist</h2>
-<p>Complete the missing elements below:</p>
-
-<ul>
-  <li>Review HTML tags</li>
-</ul>
-
-<a href="https://example.com">Open reference page</a>
-`;
+const DEFAULT_STARTER_HTML = "";
 
 const DEFAULT_RULES = [
   {
     type: "selector",
-    selector: "h1, h2",
-    message: "Include a main or section heading (<h1> or <h2>).",
-    hint: "Add an <h2> heading with clear text so the page has a visible title."
+    selector: "body",
+    message: "Include a <body> element on the page.",
+    hint: "Add <body>...</body> containing your page content."
   },
   {
-    type: "minCount",
-    selector: "ul li, ol li",
-    count: 2,
-    message: "Include at least 2 list items inside a list.",
-    hint: "Add another <li> item inside your <ul> or <ol> element."
-  },
-  {
-    type: "attributeNotEmpty",
-    selector: "a",
-    attr: "href",
-    message: "Include a link (<a>) with a non-empty href attribute.",
-    hint: "Check that your <a> tag has href=\"...\" with a valid web address or anchor."
+    type: "textContains",
+    value: "Karoo Star Gazing",
+    message: "Include visible text mentioning 'Karoo Star Gazing'.",
+    hint: "Add your visible text inside the <body> element."
   }
 ];
 
